@@ -1,0 +1,6 @@
+{
+  "name": "Irmãos do Brownie",
+  "description": "Dois irmãos, um sabor inesquecível! Brownies artesanais feitos com carinho.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

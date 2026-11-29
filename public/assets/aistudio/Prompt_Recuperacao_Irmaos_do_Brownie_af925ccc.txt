@@ -1,0 +1,53 @@
+PROMPT PARA RECUPERAR O SITE — IRMÃOS DO BROWNIE
+
+Use o arquivo ZIP anexado como backup do projeto original. Antes de alterar qualquer coisa, examine todos os arquivos e preserve a estrutura, o design e os recursos que já existem. O objetivo é recuperar e continuar o site Irmãos do Brownie, não criar outro site do zero.
+
+IDENTIDADE E VISUAL
+- Marca: Irmãos do Brownie.
+- Slogan: “Dois irmãos, um sabor inesquecível!”
+- Identidade visual: amarelo, marrom chocolate e creme; estilo alegre, artesanal, profissional e infantil sem parecer amador.
+- Preservar a logo ilustrada dos dois irmãos que está nos arquivos do projeto.
+- Preservar o layout, animações e navegação existentes sempre que possível.
+
+CARDÁPIO FIXO (4 SABORES)
+1. Brothers' Classic — Clássico dos Irmãos: brownie tradicional de chocolate, casquinha crocante e interior molhadinho. É o primeiro lançamento.
+2. White Cloud — Nuvem Branca: brownie de chocolate branco.
+3. Color Explosion — Explosão Colorida: brownie de chocolate com M&M's.
+4. Double Crunch — Dupla Crocância: brownie de chocolate com Oreo.
+Não inventar preços, ingredientes, validade, informações nutricionais ou promessas sobre o produto.
+
+FUNCIONALIDADES EXISTENTES A PRESERVAR
+- Página inicial com destaque para o Brothers' Classic.
+- Navegação para Início, Cardápio, Encomendas e História.
+- Cards dos quatro sabores com imagens e descrições.
+- Formulário de encomenda com nome, sabor, quantidade e observações.
+- Envio do pedido pelo WhatsApp com mensagem preenchida automaticamente.
+- Seção “A História” e rodapé.
+- Layout responsivo para celular e computador.
+
+ATENÇÃO AO WHATSAPP
+O backup pode conter um número antigo. NÃO reutilize nem publique automaticamente o número encontrado no código do backup. Substitua-o por uma configuração clara, por exemplo `VITE_WHATSAPP_NUMBER`, ou deixe um marcador `COLOCAR_NUMERO_COM_DDI_DDD_E_NUMERO` até que o responsável adulto insira e confirme o número comercial correto. O número deve ser usado tanto no link wa.me quanto no texto do botão. Não exiba telefone pessoal de criança.
+
+CORREÇÕES TÉCNICAS OBRIGATÓRIAS
+- Verifique todos os caminhos das imagens e corrija-os para funcionarem no desenvolvimento e na publicação (build de produção). Não deixe caminhos quebrados.
+- Use corretamente os arquivos de imagem que já estão no ZIP; não substitua a logo por outra imagem genérica.
+- Corrija erros de JSX/TSX, acessibilidade, links, formulário e responsividade sem remover recursos existentes.
+- Confira o package.json e mantenha as dependências compatíveis com o projeto.
+- Não coloque chaves de API ou segredos no código do navegador.
+
+SEGURANÇA E PRIVACIDADE
+- Não mostrar endereço residencial, escola, rotina, localização precisa ou dados pessoais dos irmãos.
+- Como os fundadores são menores de idade, o contato comercial, pagamentos, encomendas e entregas devem ficar sob supervisão e responsabilidade do pai/responsável adulto.
+
+PROCESSO DE TRABALHO
+1. Primeiro, liste os arquivos encontrados e explique brevemente como o projeto está organizado.
+2. Recupere o site usando o código e as imagens do ZIP.
+3. Faça apenas as alterações necessárias para recuperar e corrigir o projeto, preservando o estilo original.
+4. Não invente funcionalidades nem dados comerciais.
+5. Execute `npm install` se necessário, depois `npm run lint` e `npm run build` se esses scripts estiverem disponíveis.
+6. Informe claramente quais testes foram realmente executados e seus resultados. Não diga que algo foi testado se não foi.
+7. Mostre quais arquivos foram alterados e como configurar o número correto do WhatsApp com ajuda do responsável adulto.
+8. Antes de publicar, peça que o responsável confirme o número comercial e teste um pedido de demonstração.
+
+RESULTADO ESPERADO
+Um projeto recuperado e funcional do site Irmãos do Brownie, com o design original, quatro sabores fixos, formulário de encomenda e integração WhatsApp configurável, pronto para o responsável revisar antes da publicação.
