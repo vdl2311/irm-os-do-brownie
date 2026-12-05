@@ -334,6 +334,11 @@ button {
   gap: 22px;
 }
 
+.products.products-single {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
 .product-card {
   position: relative;
   background: var(--white);

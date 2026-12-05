@@ -56,38 +56,15 @@ const produtos: ProdutoItem[] = [
     nomePortugues: 'Clássico dos Irmãos',
     nomeCompleto: "Brothers' Classic — Clássico dos Irmãos",
     detalhe:
-      'Brownie tradicional de chocolate, casquinha crocante e interior molhadinho. É o primeiro lançamento!',
+      'Brownie tradicional de chocolate, casquinha crocante e interior molhadinho. É o nosso lançamento exclusivo!',
     imagem: '/images/classico.jpg',
     cor: 'pastel',
-  },
-  {
-    nomeIngles: 'White Cloud',
-    nomePortugues: 'Nuvem Branca',
-    nomeCompleto: 'White Cloud — Nuvem Branca',
-    detalhe: 'Brownie de chocolate branco.',
-    imagem: '/images/nuvem-branca.jpg',
-    cor: 'creme',
-  },
-  {
-    nomeIngles: 'Color Explosion',
-    nomePortugues: 'Explosão Colorida',
-    nomeCompleto: 'Color Explosion — Explosão Colorida',
-    detalhe: "Brownie de chocolate com M&M's.",
-    imagem: '/images/explosao-colorida.jpg',
-    cor: 'vibrante',
-  },
-  {
-    nomeIngles: 'Double Crunch',
-    nomePortugues: 'Dupla Crocância',
-    nomeCompleto: 'Double Crunch — Dupla Crocância',
-    detalhe: 'Brownie de chocolate com Oreo.',
-    imagem: '/images/dupla-crocancia.jpg',
-    cor: 'ouro',
   },
 ];
 
 export default function IrmaosDoBrownieClient() {
   const [nome, setNome] = useState<string>('');
+  const [endereco, setEndereco] = useState<string>('');
   const [sabor, setSabor] = useState<string>(produtos[0].nomeCompleto);
   const [quantidade, setQuantidade] = useState<number>(1);
   const [observacao, setObservacao] = useState<string>('');
@@ -99,13 +76,14 @@ export default function IrmaosDoBrownieClient() {
       '*PEDIDO - IRMÃOS DO BROWNIE*',
       '',
       `Nome: ${cliente}`,
+      `Endereço para entrega: ${endereco.trim() || 'Não informado'}`,
       `Sabor: ${sabor}`,
       `Quantidade: ${quantidade}`,
       `Observação: ${observacao.trim() || 'Nenhuma'}`,
       '',
       'Olá! Gostaria de fazer este pedido!',
     ].join('\n');
-  }, [nome, sabor, quantidade, observacao]);
+  }, [nome, endereco, sabor, quantidade, observacao]);
 
   const whatsappOrderUrl = useMemo(() => {
     return `https://wa.me/${WHATSAPP_VALUE}?text=${encodeURIComponent(mensagemPedido)}`;
@@ -195,7 +173,7 @@ export default function IrmaosDoBrownieClient() {
               <br />
               de irmãos,
               <br />
-              <span>muitos sabores!</span>
+              <span>muito chocolate!</span>
             </h1>
 
             <p className="hero-slogan">
@@ -203,15 +181,15 @@ export default function IrmaosDoBrownieClient() {
             </p>
 
             <p className="hero-desc">
-              Conheça o nosso primeiro lançamento, o{' '}
+              Conheça o nosso brownie tradicional{' '}
               <strong>Brothers&apos; Classic — Clássico dos Irmãos</strong>:
-              brownie tradicional de chocolate, casquinha crocante e interior
+              receita clássica de chocolate, casquinha crocante e interior
               molhadinho.
             </p>
 
             <div>
               <a href="#cardapio" className="primary-button">
-                <span>Descobrir os sabores</span>
+                <span>Conheça nosso brownie</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -268,12 +246,12 @@ export default function IrmaosDoBrownieClient() {
           <div className="section-title">
             <span className="eyebrow">NOSSO CANTINHO DOCE</span>
             <h2>
-              Qual vai ser o seu <span>favorito?</span>
+              Nosso brownie <span>tradicional</span>
             </h2>
-            <p>Conheça os quatro sabores preparados pelos dois irmãos!</p>
+            <p>Conheça a receita clássica preparada pelos dois irmãos!</p>
           </div>
 
-          <div className="products">
+          <div className="products products-single">
             {produtos.map((produto, index) => (
               <motion.article
                 className={`product-card ${produto.cor}`}
@@ -283,13 +261,11 @@ export default function IrmaosDoBrownieClient() {
                 viewport={{once: true, amount: 0.2}}
                 transition={{duration: 0.35, delay: index * 0.06}}
               >
-                <div className="product-number">0{index + 1}</div>
-
                 <div className="product-image">
                   <BrownieImage
                     src={produto.imagem}
                     alt={`Fotografia real do brownie ${produto.nomeCompleto}`}
-                    sizes="(max-width: 720px) 100vw, (max-width: 960px) 50vw, 25vw"
+                    sizes="(max-width: 720px) 100vw, 420px"
                     fallbackLabel={produto.imagem}
                   />
                 </div>
@@ -305,7 +281,7 @@ export default function IrmaosDoBrownieClient() {
                     type="button"
                     onClick={() => escolherSabor(produto.nomeCompleto)}
                   >
-                    <span>Escolher este</span>
+                    <span>Encomendar este</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -392,7 +368,7 @@ export default function IrmaosDoBrownieClient() {
             <h2>
               Seu brownie está <span>esperando!</span>
             </h2>
-            <p>Escolha seu sabor e mande seu pedido pelo WhatsApp.</p>
+            <p>Peça o brownie tradicional e envie seu pedido pelo WhatsApp.</p>
           </div>
 
           <form className="order-form" onSubmit={pedir}>
@@ -410,7 +386,21 @@ export default function IrmaosDoBrownieClient() {
               required
             />
 
-            <label htmlFor="brownie-sabor">Qual brownie você deseja?</label>
+            <label htmlFor="cliente-endereco">Endereço para entrega</label>
+            <input
+              id="cliente-endereco"
+              name="endereco"
+              type="text"
+              value={endereco}
+              onChange={(e) => {
+                setEndereco(e.target.value);
+                setPedidoGerado(false);
+              }}
+              placeholder="Rua, número, complemento e bairro"
+              required
+            />
+
+            <label htmlFor="brownie-sabor">Brownie</label>
             <select
               id="brownie-sabor"
               name="sabor"
