@@ -15,7 +15,7 @@ import {
 import BrownieImage from './BrownieImage';
 
 const BROTHERS_LOGO_SRC =
-  '/assets/aistudio/Cheerful_Brownie_Brothers_Logo_46afefb3.png';
+  '/assets/aistudio/file_000000007c14820ea814a9121c8c74b3_15b808cf.png';
 
 const DEFAULT_WHATSAPP_NUMBER = '553187627173';
 
